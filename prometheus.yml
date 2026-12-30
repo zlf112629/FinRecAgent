@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "promethues_server"
+    static_configs:
+      - targets: ["localhost:9090"]
+        labels:
+          service: "promethues_service"
+
+
+  - job_name: 'bank_recommend_system'
+    scrape_interval: 10s
+    static_configs:
+      - targets: ["172.23.194.177:8000"]  # 监控我们的Python应用
+        labels:
+          app: 'bank-recommend'
+          environment: 'test'
+
+rule_files:
+  - "rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093'] # 注意：这里使用的是 Docker Compose 中的服务名

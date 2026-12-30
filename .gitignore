@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# 本地运行时数据：体积巨大，且含数据库二进制状态文件
+neo4j/
+volumes/
+redis/
+
+# 含本地明文令牌，绝不入库
+.trae/mcp.json
+
+# 本地环境变量文件，只提交 .env.example
+.env
